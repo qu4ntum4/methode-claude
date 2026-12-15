@@ -189,23 +189,16 @@ suivante d'après l'état et les priorités. Quatre temps :
 
 1. **Comprendre** : la tâche en deux lignes, et « fini quand ».
 2. **Les questions que l'état ne tranche pas**, à cocher : mêmes fichiers que le chantier en
-   cours ? besoin de ce qui a été dit ici ? livrable par un commit sans arbitrage ? la principale
-   doit-elle continuer ? besoin des fichiers non commités ou ignorés par git ?
-3. **L'avis et l'environnement**, avec la raison :
-
-   | Si la tâche… | Environnement |
-   |---|---|
-   | prolonge ce qu'on fait, mêmes fichiers, contexte utile | session courante |
-   | est indépendante et le contexte actuel ne lui sert pas | nouvelle session |
-   | peut tourner en parallèle, autres fichiers, livrable par un commit sans arbitrage | session annexe dans une copie de travail |
-   | est une enquête dont seul le résumé compte | sous-agent |
-   | a besoin de tout ce qui vient d'être dit pour explorer une autre piste | fork — rare |
-
-4. **Lancer, avec l'accord** : enchaîner ; ou le point d'étape, proposé puis lancé sur le oui,
-   avec la tâche comme prochaine action, puis `/clear` et `/reprendre` ; ou une consigne écrite
-   (quoi, où ça rend, ce qu'elle ne touche pas, qui prévenir) et une session annexe que
-   **l'utilisateur ouvre lui-même** — dans Claude Code, une pastille déposée par l'agent, un
-   clic ; ou un sous-agent ; ou un fork que l'utilisateur fait dans son outil.
+   cours ? besoin de ce qui a été dit ici ? livrable par un commit sans arbitrage ? besoin des
+   fichiers non commités ou ignorés par git ?
+3. **Où elle tourne**, avec la raison : ici, dans une autre session, ou dans un sous-agent. Ce
+   choix suit les consignes de l'outil, qui sait aujourd'hui trier et lancer lui-même ; la
+   méthode n'y ajoute que ses garde-fous.
+4. **Lancer, avec l'accord** : enchaîner ; ou, pour un chantier nouveau, le point d'étape,
+   proposé puis lancé sur le oui, avec la tâche comme prochaine action, puis `/clear` et
+   `/reprendre` ; ou une session annexe, lancée par l'outil sur l'accord de l'utilisateur, avec
+   une consigne écrite (quoi et « fini quand », où ça rend, ce qu'elle ne touche pas, son bloc
+   d'état, qui prévenir) ; ou un sous-agent, qui ne consigne rien lui-même.
 
 Une session annexe ouverte dans une copie de travail neuve ne voit ni les fichiers non commités
 ni ceux que git ignore : pour une enquête sur des données locales, c'est un sous-agent.
